@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Undangan Misterius</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #747474;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: white;
+      width: 60%;
+      margin: auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+    }
+
+    img {
+      width: 40%;
+      margin-top: 20px;
+      border-radius: 10px;
+      transition: transform 0.5s, opacity 0.5s;
+    }
+
+    .rotate {
+      transform: rotate(360deg);
+      opacity: 0;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background-color: #1834c2;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #732d91;
+    }
+
+    .prank {
+      font-size: 24px;
+      color: red;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Surat Undangan</h1>
+
+    <p>
+      Dengan hormat, Anda diundang untuk menghadiri sebuah acara spesial
+      yang penuh kejutan dan kebahagiaan 🎉.
+    </p>
+
+    <p>
+      Silakan klik tombol di bawah ini untuk membuka isi undangan.
+    </p>
+
+    <img id="foto" src="kucing.jpg" alt="Undangan">
+    <br>
+
+    <button onclick="gantiFoto()">Buka Undangan</button>
+
+    <div id="prankText" class="prank">
+      😂 ANDA KENA PRANK 😂
+    </div>
+  </div>
+
+  <script>
+    function gantiFoto() {
+      const img = document.getElementById("foto");
+      const text = document.getElementById("prankText");
+
+      img.classList.add("rotate");
+
+      setTimeout(() => {
+        img.src = "kucing.jpg"; // gambar prank
+        img.classList.remove("rotate");
+
+        // tampilkan tulisan prank
+        text.style.display = "block";
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>
